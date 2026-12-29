@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'sha256-QFMbm4eUJzHTtQmWGsCFYZoL3ipXJwOI86oftb3lQ9U='; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>A Carta Apagada</title>
+<meta name="description" content="Escreva uma carta, apague e passe o lápis no papel. Um banco de dados de verdade mostra o que sobrou.">
+<meta name="author" content="Danilo de Morais">
+<meta name="theme-color" content="#d9dfe6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://danilodemorais.github.io/deleted-letter/pt/">
+<link rel="alternate" hreflang="en" href="https://danilodemorais.github.io/deleted-letter/">
+<link rel="alternate" hreflang="pt-BR" href="https://danilodemorais.github.io/deleted-letter/pt/">
+<link rel="alternate" hreflang="x-default" href="https://danilodemorais.github.io/deleted-letter/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danilodemorais.github.io/deleted-letter/pt/">
+<meta property="og:title" content="A Carta Apagada">
+<meta property="og:description" content="Escreva uma carta, apague e passe o lápis no papel. Um banco de dados de verdade mostra o que sobrou.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://danilodemorais.github.io/deleted-letter/carta-apagada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Folha quadriculada coberta de grafite. Entre anotações comuns lê-se “Mãe, ainda guardo o seu bilhete” e, logo abaixo, em tinta azul, “Dentista na quinta às 9h30”.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon-c1c205a2c6.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/BarlowCondensed-SemiBold-4008ce1dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/Barlow-Medium-dbd30a26be.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../assets/BarlowCondensed-SemiBold-4008ce1dc2.woff2) format("woff2")}@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(../assets/Barlow-Medium-dbd30a26be.woff2) format("woff2")}:root{--desk: #d9dfe6;--paper: #fbfdff;--ink: #1b2430;--soft: #3f4c5e;--pen: #23409c;--rule: #b3cfec;--display: "Barlow Condensed", "Arial Narrow", sans-serif;color-scheme:light}*,:before,:after{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--desk)}body{margin:0;color:var(--ink);font:500 1.0625rem/1.5 Barlow,system-ui,sans-serif;overflow-x:hidden}h1,h2,p,ul,ol{margin:0}h2{font:600 clamp(1.9rem,1.4rem + 1.9vw,2.9rem)/1.05 var(--display);text-wrap:balance}a{color:var(--pen);text-underline-offset:.18em}button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}:focus:not(:focus-visible){outline:none}[tabindex="-1"]:focus-visible{outline:none}.skip{position:fixed;left:1rem;top:-5rem;z-index:9;padding:.7rem 1rem;background:var(--paper)}.skip:focus{top:1rem}#desk{position:relative;display:grid;overflow:hidden;height:max(100vh,var(--least));height:max(100svh,var(--least));padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);grid-template:"bar" minmax(3rem,auto) "say" minmax(var(--say),1fr) "stage" minmax(min(17rem,106vw),106vw) "sql" 1.75rem "acts" minmax(var(--acts),auto) / minmax(0,1fr);--least: 38rem;--say: 8.4rem;--acts: 8.4rem;--side: 1.15rem;--big: clamp(1.9rem, 10.4vw, 2.9rem)}#desk>canvas,.tools{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.tools{overflow:hidden;z-index:3}.rubbing{position:absolute;z-index:4;touch-action:none;cursor:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:0 .25rem;padding:.2rem .35rem 0 var(--side)}.name{flex:1}.bar h1{font:600 1.25rem/1 var(--display);color:var(--ink);white-space:nowrap}.name p{margin-top:.15rem;font-size:.84rem;line-height:1.1;color:var(--soft);white-space:nowrap}.bar .restart,.bar .other{display:grid;place-items:center;min-width:2.75rem;height:2.75rem;padding:0 .7rem;border:0;background:none;color:var(--soft);text-decoration:none;cursor:pointer;font-size:1rem}.bar .restart{padding:0}.bar .other{text-decoration:underline;text-decoration-thickness:1px}.say{grid-area:say;padding:.15rem var(--side) 0;align-self:end;padding-bottom:min(1.5rem,2.4vh);max-width:40rem}.line{font:600 calc(var(--big) * var(--fit, 1))/1.04 var(--display);letter-spacing:-.004em;text-wrap:balance;white-space:pre-line}.more{margin-top:.4rem;color:var(--soft);line-height:1.32;text-wrap:pretty}.more:empty{display:none}.more.letter{color:var(--pen)}.quote .more{font:600 calc(1.55em * var(--fit, 1))/1.12 var(--display)}.say.new>*{animation:arrive .32s ease-out both}.say.new>.more{animation-delay:.1s}@keyframes arrive{0%{opacity:0;transform:translateY(.35rem)}}.stage{grid-area:stage}.sql{grid-area:sql;display:flex;justify-content:center;gap:.5em;min-width:0;padding:0 var(--side);color:var(--soft);font-size:.82rem;line-height:1.75rem;white-space:nowrap}.sql code{min-width:0;overflow:hidden;text-overflow:ellipsis;font:500 .72rem/1.75rem ui-monospace,SF Mono,Menlo,Consolas,monospace}.sql span{flex:none;color:var(--ink)}.hidden,.own label{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.acts{grid-area:acts;position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.3rem;padding:.35rem var(--side) .5rem}.fresh>*{animation:arrive .28s ease-out both}.go{flex:none;min-height:3.35rem;min-width:min(100%,17rem);padding:.4rem 1.5rem .5rem;border:0;border-radius:2px;background:var(--pen);color:#fff;font:600 1.55rem/1.1 var(--display);letter-spacing:.005em;cursor:pointer;box-shadow:inset 0 1px #5c7ddb,inset 0 -2px #17296c,1px 2px 2px #1c263459,4px 7px 12px #1c263438;transition:transform .12s,box-shadow .12s,background-color .12s}.go:active{transform:translate(1px,2px);box-shadow:inset 0 1px #5c7ddb,inset 0 -1px #17296c,0 1px 1px #1c263466}.go:disabled{background:#5d6b80;box-shadow:none;cursor:default}.side{display:flex;justify-content:center;gap:.4rem clamp(.5rem,3vw,1.6rem)}.quiet{display:inline-grid;align-items:center;min-width:2.75rem;min-height:2.75rem;padding:.3rem .4rem;border:0;background:none;color:var(--pen);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px;cursor:pointer;white-space:nowrap}.notes{display:flex;justify-content:center;gap:.6rem;width:100%}.note{forced-color-adjust:none;flex:0 1 8.6rem;padding:0;border:0;border-radius:1px;cursor:pointer;background-color:var(--paper);box-shadow:1px 1px 1px #1c263447,3px 5px 10px #1c263433;transition:transform .16s,box-shadow .16s}.note canvas{display:block;width:100%;height:4.35rem;object-fit:contain}.note:nth-child(1){transform:rotate(-1.6deg)}.note:nth-child(2){transform:rotate(.9deg)}.note:nth-child(3){transform:rotate(-.6deg)}.note:active{transform:translateY(1px)}.note:disabled{visibility:hidden}.ways{display:flex;justify-content:center;gap:.8rem;width:100%}.ways button{flex:0 1 12rem;display:grid;grid-template-columns:auto 1fr;align-content:center;justify-items:start;column-gap:.1rem;min-height:6.4rem;padding:0;border:0;background:none;text-align:left;cursor:pointer}.ways svg{grid-row:1 / 3;width:5rem;margin-left:-.5rem;transition:transform .16s}.ways b{align-self:end;font:600 1.4rem/1 var(--display);color:var(--pen);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}.ways span{align-self:start;margin-top:.3rem;font-size:.88rem;line-height:1.2;color:var(--soft)}@media(hover:hover){.go:hover:enabled{background:#2b4cb4}.note:hover{transform:translateY(-.35rem) rotate(0);box-shadow:2px 3px 3px #1c263433,6px 12px 18px #1c263433}.ways button:hover svg{transform:translateY(-.25rem)}.quiet:hover,a:hover{text-decoration-thickness:2.5px}}.own{display:grid;grid-template-columns:1fr auto;gap:.7rem .8rem;width:100%;max-width:34rem;align-items:center}.own textarea{grid-column:1 / -1;width:100%;height:5.6rem;padding:.55rem .75rem;border:0;border-radius:1px;resize:none;background:var(--paper);color:var(--pen);font:500 1.125rem/1.4 Barlow,system-ui,sans-serif;box-shadow:inset 0 0 0 1.5px #7e8fa6,3px 5px 10px #1c263429}.own textarea::placeholder{color:#5d6b80;opacity:1}.own .status{font-size:.88rem;line-height:1.25;color:var(--soft)}.own .status.near{color:var(--ink);font-weight:600}.own .go{min-width:0;min-height:2.9rem;font-size:1.35rem;padding:.3rem 1.1rem .4rem}.own .back{grid-column:1 / -1;justify-self:start;margin-top:-.35rem;min-height:2.75rem;padding-left:0}@media(max-aspect-ratio:5/4),(max-width:559px){#desk.writing{height:var(--view, 100dvh);grid-template-rows:0 0 minmax(0,1fr) 0 auto}.writing .bar,.writing .say,.writing .sql{visibility:hidden}.writing .acts{padding:.7rem .8rem;background:var(--desk)}}@media(max-width:420px){.ways{gap:.3rem}.ways svg{width:3.6rem}.ways b{font-size:1.28rem;white-space:nowrap}}@media(max-aspect-ratio:5/4)and (max-height:700px),(max-width:559px)and (max-height:700px){#desk{--least: 34.4rem;--say: clamp(6.1rem, 100svh - 33.4rem, 7rem);--acts: 7.65rem;--big: clamp(1.6rem, 7.6vw, 2rem);grid-template-rows:2.75rem minmax(var(--say),1fr) minmax(min(16.4rem,106vw),106vw) 1.5rem minmax(var(--acts),auto)}.say{padding-bottom:.55rem}.sql,.sql code{line-height:1.5rem}.more{font-size:.95rem;line-height:1.25;margin-top:.25rem}.quote .more{font-size:calc(1.3em * var(--fit, 1));line-height:1.1}.go{min-height:2.95rem;font-size:1.4rem}.note canvas{height:3.7rem}.ways button{min-height:6rem}}@media(max-width:350px){#desk{--side: .9rem;--big: 1.6rem}.more{font-size:.92rem}.ways svg{width:3rem}.ways b{font-size:1.15rem}.notes{gap:.45rem}.side{gap:.3rem .5rem}.quiet{font-size:.95rem;padding:.3rem .25rem}}@media(max-aspect-ratio:5/4)and (min-width:600px){#desk{--side: 2.4rem;--say: 9.5rem;--acts: 9rem;--big: 3.2rem}.say{max-width:46rem}.more{font-size:1.2rem}.note canvas{height:5.4rem}.notes{gap:1.2rem}}@media(min-aspect-ratio:5/4)and (min-width:560px){#desk{--least: 32rem;--side: clamp(1.2rem, 4.2vw, 4.8rem);--big: clamp(1.7rem, min(4.9vw, 9.4vh), 5.2rem);grid-template:"bar stage" 4.2rem "say stage" minmax(min-content,1fr) "acts stage" minmax(min-content,1.02fr) "acts sql" 2.4rem / minmax(18rem,.8fr) minmax(0,1fr)}.bar{padding:.6rem 1rem 0 var(--side)}.bar h1{font-size:1.5rem}.name p{font-size:.95rem;margin-top:.25rem}.say{align-self:end;padding:.5rem 1rem 1.1rem var(--side)}.more{font-size:clamp(1rem,1.45vw,1.4rem);margin-top:.9rem;max-width:27em}.quote .line{font-size:calc(var(--big) * .56)}.quote .more{font-size:clamp(1.7rem,min(3.7vw,7vh),4.4rem);line-height:1.04;margin-top:.5rem;text-wrap:balance}.say.new>.more.letter{animation-delay:1.2s}.quiet{font-size:clamp(1.0625rem,1.15vw,1.3rem)}.ways span{font-size:clamp(.88rem,1vw,1.1rem)}.acts{align-items:flex-start;padding:.3rem 1rem 1.2rem var(--side);gap:.7rem}.side{justify-content:flex-start;margin-left:-.4rem;flex-wrap:wrap}.go{min-height:3.7rem;min-width:15rem;font-size:1.75rem}.own .go{min-width:0}.notes,.ways{justify-content:flex-start}.notes{gap:1.1rem}.note{flex-basis:9.6rem}.note canvas{height:6.4rem}.ways{gap:1.6rem}.ways button{flex-basis:16rem}.ways svg{width:6.4rem}.sql{font-size:.92rem}.sql,.sql code{line-height:1.9rem}.sql code{font-size:.82rem}.own textarea{height:8.5rem}}@media(min-aspect-ratio:5/4)and (min-width:560px)and (max-height:520px){#desk{--least: 19rem;--side: max(1rem, env(safe-area-inset-left));grid-template-rows:2.75rem minmax(min-content,1fr) minmax(min-content,1.3fr) 1.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar{padding-top:0}.say{padding-bottom:.5rem}.more{margin-top:.3rem;font-size:.95rem;line-height:1.25}.sql{font-size:.78rem}.sql,.sql code{line-height:1.4rem}.sql code{font-size:.7rem}.go{min-height:2.95rem;min-width:12rem;font-size:1.4rem}.acts{gap:.2rem;padding-bottom:.4rem}.notes{gap:.6rem}.note canvas{height:3.9rem}.ways svg{width:4.4rem}.ways button{min-height:5rem}.own textarea{height:4.4rem}}#how{position:relative;z-index:6;background:var(--paper);padding:clamp(3.5rem,8vw,7rem) max(1.15rem,(100vw - 68rem) / 2) 3rem}#how:before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='9'%3E%3Cpath d='M0 9V5l3-1 3 2 4-4 3 3 4-1 3 2 4-3 3 1 4-3 4 4 3-2 4 2 3-4 4 3 3-1 4 2 3-3 3 1v6z' fill='%23fbfdff'/%3E%3C/svg%3E") repeat-x}#how>section{margin-bottom:clamp(3.5rem,7vw,6rem)}#how h2{margin-bottom:1.4rem}#how p,#how li{max-width:42rem}.steps{display:grid;gap:1rem;padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;display:grid;grid-template-columns:2.6rem 1fr;font-size:clamp(1.15rem,1rem + .6vw,1.4rem);line-height:1.4}.steps li:before{content:counter(step);font:600 1.9rem/1 var(--display);color:var(--pen)}#how ul:not(.parts){padding-left:1.1rem;display:grid;gap:.7rem}#how li::marker{color:#7e8fa6}.two{display:grid;gap:3rem}.waiting .map{display:none}#sheet:not(.waiting) .wait{display:none}#sheet>p{margin-bottom:1.6rem}.board{cursor:pointer;border:1.5px solid #7e8fa6;touch-action:manipulation}.board canvas{display:block;width:100%;aspect-ratio:1}.readout{margin-top:.8rem;min-height:4.6em}.map{display:grid;gap:1rem 2.5rem}.parts{list-style:none;padding:0;display:grid;align-content:start}.parts button{display:grid;grid-template-columns:1.7rem 1fr auto;gap:.1rem .6rem;align-items:center;width:100%;min-height:2.75rem;padding:.65rem .4rem;border:0;border-bottom:1px solid #ccd6e1;background:none;text-align:left;cursor:pointer}.parts i{forced-color-adjust:none;width:1.35rem;height:1.35rem;border:1px solid #7e8fa6}.parts b{font:600 1.3rem/1.1 var(--display)}.parts .bytes{color:var(--soft);font-size:.92rem}.parts .about{grid-column:2 / -1;font-size:.98rem;line-height:1.4;color:var(--soft)}.parts [aria-pressed=true]{background:#e6eefc}.parts [aria-pressed=true] i{border:2px solid var(--ink)}@media(hover:hover){.parts button:hover{background:#eef3fb}}@media(min-width:56rem){.map{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}.two{grid-template-columns:1fr 1fr;gap:4rem}}#how footer{padding-top:1.6rem;border-top:1.5px solid var(--ink)}#how .licences{font-size:.92rem}#how .licences a{color:var(--soft);margin:0}#how footer a{display:inline-block;padding:.65rem 0;margin-right:1.6rem}.without{display:none;max-width:40rem;margin:0 auto;padding:3rem 1.15rem}.without>*+*{margin-top:1.1rem}.without h2{font-size:2.6rem}.without img{width:100%;height:auto}.no-story #desk,.no-story #sheet{display:none}.no-story .without{display:block}@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}@media(forced-colors:active){.go,.note,.own textarea{border:2px solid}.parts [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}</style>
+<noscript><link rel="stylesheet" href="../assets/no-script-8a0916ab20.css"></noscript>
+<script type="module" src="../assets/pt-BTJQIQ7K.js"></script>
+</head>
+<body>
+<a class="skip" href="#how">Ir para como funciona</a>
+<main>
+<div class="without">
+<h2>Apaguei uma carta. Ela continuou lá.</h2>
+<p>Esta página precisa de JavaScript e WebAssembly para rodar um banco de dados no seu aparelho. Sem eles, aqui está a história.</p>
+<p>Uma carta foi guardada num banco SQLite e depois apagada. A busca respondeu 0 resultados. Mas o arquivo ainda tinha o texto inteiro: apagar só tinha marcado aquele espaço como livre.</p>
+<p>Três anotações comuns foram escritas depois, cada uma por cima do fim da carta. Ainda dava para ler “Mãe, ainda guardo o seu bilhete”.</p>
+<img src="../assets/sheet-pt-aad8081da1.jpg" width="1080" height="1080" loading="lazy" alt="Folha quadriculada coberta de grafite. Entre anotações comuns lê-se “Mãe, ainda guardo o seu bilhete” e, logo abaixo, em tinta azul, “Dentista na quinta às 9h30”.">
+</div>
+<section id="desk" data-wasm="../assets/sqlite3-179b9ead92.wasm" aria-label="A Carta Apagada">
+<header class="bar">
+<div class="name"><h1>A Carta Apagada</h1><p>por Danilo de Morais</p></div>
+<button type="button" class="restart" aria-label="Recomeçar" title="Recomeçar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.200 9.500A7.300 7.300 0 1 1 4.700 13.500M4.800 4.800 5.200 9.700 10 9.200" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<a class="other" href="../" hreflang="en" lang="en" aria-label="Read in English">English</a>
+</header>
+<div class="say" role="status" aria-live="polite" aria-atomic="true"><p class="line">Escreva uma carta.
+Depois tente apagar.</p><p class="more"></p></div>
+<div class="stage"></div>
+<p class="on-paper hidden" id="on-paper"></p>
+<p class="whisper hidden" role="status"></p>
+<p class="sql"></p>
+<div class="acts" tabindex="-1" role="group" aria-label="Próximo passo">
+<button type="button" class="go" aria-describedby="on-paper" hidden></button>
+<div class="notes" hidden></div>
+<div class="ways" hidden>
+<button type="button" value="eraser"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M17 62 96 74 112 50 36 37Z" fill="#1c2634" opacity=".2"/><path d="M12 48 34 20 60 24.500 40 53Z" fill="#fdfefe"/><path d="M12 48 40 53V65L14 60Q11 59 11 56Z" fill="#ccd5df"/><path d="M40 53 60 24.500 108 32.500 90 61Z" fill="#3e64c8"/><path d="M40 53 90 61V73L40 65Z" fill="#23409c"/><path d="M90 61 108 32.500V44L90 73Z" fill="#17296c"/><path d="M53 51.500 66.500 32.500M61 53 74.500 34" stroke="#dbe5fb" stroke-width="2.600"/><path d="M34 20 60 24.500 59 26 33.500 21.500Z" fill="#fff"/></svg><b>Borracha</b><span>limpa na hora de apagar</span></button>
+<button type="button" value="clean"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M31 12H96V82H31Z" fill="#1c2634" opacity=".2"/><path d="M28 8H92V78H28Z" fill="#c9d1db"/><path d="M26.500 6.500H90.500V76.500H26.500Z" fill="#e3e8ee"/><path d="M25 5H89V75H25Z" fill="#fbfdff"/><path d="M25 5H89V11H25Z" fill="#e6ecf3"/><path d="M31 16V70M37.5 16V70M44 16V70M50.5 16V70M57 16V70M63.5 16V70M70 16V70M76.5 16V70M83 16V70M31 16H83M31 22.75H83M31 29.5H83M31 36.25H83M31 43H83M31 49.75H83M31 56.5H83M31 63.25H83M31 70H83" stroke="#b3cfec" stroke-width=".8" fill="none"/><path d="M34 27H58M34 40.500H70M34 54H52" stroke="#23409c" stroke-width="2.200" stroke-linecap="round" fill="none"/></svg><b>Passar a limpo</b><span>copia só o que ainda vale</span></button>
+</div>
+<form class="own" hidden><label for="own"></label><textarea id="own" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-describedby="own-status"></textarea><p class="status" id="own-status"></p><button type="submit" class="go"></button><button type="button" class="quiet back"></button></form>
+<div class="side" hidden></div>
+</div>
+<canvas aria-hidden="true"></canvas>
+<div class="rubbing" hidden></div>
+<div class="tools" aria-hidden="true"></div>
+</section>
+<article id="how">
+<section>
+<h2 tabindex="-1">O que acabou de acontecer</h2>
+<ol class="steps">
+<li>Banco de dados é onde os programas guardam o que você escreve. Este guarda cada texto num pedaço de um arquivo e anota o endereço dele.</li>
+<li>Ao apagar, ele risca o endereço e marca o pedaço como livre, sem limpar.</li>
+<li>A busca só segue endereços, e por isso respondeu zero.</li>
+<li>Cada anotação nova ocupou o fim do espaço livre, e por isso o começo da carta durou mais.</li>
+<li>Para limpar de verdade, é preciso ligar a limpeza antes de apagar, ou copiar para um arquivo novo só o que ainda vale.</li>
+</ol>
+</section>
+<section id="sheet" class="waiting">
+<h2>A folha, de perto</h2>
+<p>Esta é a página do arquivo como ela está agora no seu aparelho: 1024 bytes, um em cada quadradinho. Toque numa parte, ou num quadradinho, para saber o que é.</p>
+<p class="wait">Ela aparece aqui assim que você guardar a carta lá em cima.</p>
+<div class="map">
+<div><div class="board" role="slider" tabindex="0" aria-label="A página do arquivo, byte por byte" aria-valuemin="1" aria-valuemax="1024" aria-valuenow="1" aria-valuetext="Use as setas para andar pelos quadradinhos."><canvas aria-hidden="true"></canvas></div>
+<p class="readout" aria-hidden="true">Use as setas para andar pelos quadradinhos.</p></div>
+<ul class="parts"></ul>
+</div>
+</section>
+<section class="two">
+<div><h2>O que é real</h2>
+<ul>
+<li>O banco é o SQLite 3.55.0, rodando nesta página. A linha pequena embaixo do papel mostra o comando que ele executou e a resposta que deu.</li>
+<li>O que o lápis revela é lido do arquivo que o SQLite exporta depois de cada passo. Quando o SQLite limpa a carta de verdade, o lugar dela fica em branco e só aparecem as outras anotações.</li>
+<li>A imagem que você salva é a sua folha naquele momento, recortada em volta da carta.</li>
+</ul></div>
+<div><h2>O que é desenho</h2>
+<ul>
+<li>O bloco, o lápis e a letra são desenhados por código. A carta do exemplo e as anotações são inventadas, e têm a medida certa para cada anotação nova cobrir uma linha da carta.</li>
+<li>Na folha de cima você escreve a partir do alto, uma letra por quadradinho. No arquivo o SQLite escolhe o lugar, e por isso a carta aparece mais embaixo. Ali cada quadradinho é um byte, e letra com acento usa dois.</li>
+<li>A carta aparece mais marcada que as outras anotações para ser achada logo. Os bytes que não são texto viram um lacinho fraco, e os zeros ficam em branco.</li>
+<li>Emoji, e alfabetos que esta mão não conhece, usam as letras do seu próprio aparelho.</li>
+</ul></div>
+</section>
+<section>
+<h2>Até onde isto vale</h2>
+<ul>
+<li>Vale para este banco, nesta configuração. O tamanho de página é 1024 bytes, escolhido para caber numa folha; o normal desta versão é 8192.</li>
+<li>A limpeza ao apagar (secure_delete) vem desligada nesta versão. Alguns programas usam o SQLite com ela ligada.</li>
+<li>Outros bancos, arquivos criptografados e celulares inteiros funcionam de outras maneiras. Isto não prova nada sobre um aplicativo específico.</li>
+<li>Se a anotação nova não couber no espaço livre, ela vai para outro lugar e a carta fica inteira. Você pode testar com uma carta curta e uma anotação comprida.</li>
+<li>“Não está mais no arquivo” é só isso: o arquivo. Cópias, e a memória do aparelho até a página fechar, são outra história.</li>
+<li>O que você escreve não sai do aparelho e não é gravado. A página não usa cookies nem conta visitas.</li>
+</ul>
+</section>
+<section>
+<h2>Quem já olhou dentro desses arquivos</h2>
+<p>O <a href="https://www.nayuki.io/page/sqlite-database-file-visualizations">Project Nayuki</a> tem visualizações do arquivo do SQLite, página por página. O <a href="https://github.com/mattboyer/sqbrite">SQBrite</a>, de Matt Boyer, recupera linhas apagadas. O formato está descrito, byte por byte, na <a href="https://sqlite.org/fileformat2.html">documentação do SQLite</a>, que também explica o <a href="https://sqlite.org/pragma.html#pragma_secure_delete">secure_delete</a>.</p>
+</section>
+<footer>
+<p>Feito por Danilo de Morais, engenheiro de software.</p>
+<p class="licences"><a href="../LICENSES.txt">Feito com SQLite (domínio público), sqlite-wasm (Apache 2.0), Emscripten (MIT) e a fonte Barlow (OFL).</a></p>
+<p><a href="https://github.com/DanilodeMorais/deleted-letter">Código no GitHub</a> <a href="https://danilodemorais.github.io/pt/">Outros trabalhos</a> <a href="../">Read in English</a></p>
+</footer>
+</article>
+</main>
+</body>
+</html>
